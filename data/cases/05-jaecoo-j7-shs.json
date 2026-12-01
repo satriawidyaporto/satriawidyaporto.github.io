@@ -1,0 +1,133 @@
+{
+  "id": "jaecoo-j7-shs",
+  "order": 5,
+  "visible": true,
+  "label": "Case 5",
+  "title": "JAECOO J7 SHS: AI-generated, art-directed",
+  "meta": "2025, design",
+  "challenge": "Test-drive event visuals plus a social series, with car colors that had to stay accurate.",
+  "workflow": "Generative AI for environments, manual retouch on the car, colors checked against the official palette.",
+  "result": "Event visuals, seasonal feed series and website color assets from one pipeline.",
+  "aiVsMe": "AI built the environments. Car retouch and color accuracy were mine.",
+  "mediaType": "slide-grid-3",
+  "media": [
+    {
+      "title": "J7 SHS Campaign KV & Website Hero",
+      "slides": [
+        {
+          "src": "assets/work_v3/case5-jaecoo-exhibition.webp",
+          "fit": "cover",
+          "caption": "Get Ready Indonesia: 1300km+ Range KV",
+          "alt": "JAECOO J7 SHS One Month One Tank 1300km range Instagram feed poster"
+        },
+        {
+          "src": "assets/work_v4/w4-c5-web-mobile.webp",
+          "fit": "cover",
+          "pos": "center 45%",
+          "caption": "J7 SHS official website hero (mobile)",
+          "alt": "JAECOO J7 SHS and J7 AWD pricing mobile website hero artwork"
+        },
+        {
+          "src": "assets/work_v4/w4-c5-web-desktop.webp",
+          "fit": "contain",
+          "caption": "J7 SHS official website hero (desktop 4K)",
+          "alt": "JAECOO J7 SHS and J7 AWD pricing widescreen desktop hero visual"
+        },
+        {
+          "src": "assets/work_v3/case5-jaecoo-bca-expo.webp",
+          "fit": "contain",
+          "caption": "BCA Expo Exclusive Hybrid Offers",
+          "alt": "JAECOO J7 and J8 BCA Expo exclusive hybrid offers vertical story"
+        }
+      ]
+    },
+    {
+      "title": "J7 SHS Beauty Shot Social Series",
+      "slides": [
+        {
+          "src": "assets/work_v4/w4-c5-beauty-1.webp",
+          "fit": "cover",
+          "caption": "Beauty Shot 01: Front grille & LED stance",
+          "alt": "JAECOO J7 SHS beauty shot social carousel slide 1"
+        },
+        {
+          "src": "assets/work_v4/w4-c5-beauty-2.webp",
+          "fit": "cover",
+          "caption": "Beauty Shot 02: Dynamic three-quarter angle",
+          "alt": "JAECOO J7 SHS beauty shot social carousel slide 2"
+        },
+        {
+          "src": "assets/work_v4/w4-c5-beauty-3.webp",
+          "fit": "cover",
+          "caption": "Beauty Shot 03: Side silhouette & roof rails",
+          "alt": "JAECOO J7 SHS beauty shot social carousel slide 3"
+        },
+        {
+          "src": "assets/work_v4/w4-c5-beauty-4.webp",
+          "fit": "cover",
+          "caption": "Beauty Shot 04: Rear lighting signature",
+          "alt": "JAECOO J7 SHS beauty shot social carousel slide 4"
+        },
+        {
+          "src": "assets/work_v4/w4-c5-beauty-5.webp",
+          "fit": "cover",
+          "caption": "Beauty Shot 05: Panoramic cabin detail",
+          "alt": "JAECOO J7 SHS beauty shot social carousel slide 5"
+        },
+        {
+          "src": "assets/work_v4/w4-c5-beauty-6.webp",
+          "fit": "cover",
+          "caption": "Beauty Shot 06: Hybrid exterior finish",
+          "alt": "JAECOO J7 SHS beauty shot social carousel slide 6"
+        }
+      ]
+    },
+    {
+      "title": "J7 Official Body Colorways & Studio Renders",
+      "slides": [
+        {
+          "src": "assets/work_v4/w4-c5-color-01.webp",
+          "fit": "contain",
+          "caption": "J7 studio colorway 01",
+          "alt": "JAECOO J7 official studio colorway render 01"
+        },
+        {
+          "src": "assets/work_v4/w4-c5-color-02.webp",
+          "fit": "contain",
+          "caption": "J7 studio colorway 02",
+          "alt": "JAECOO J7 official studio colorway render 02"
+        },
+        {
+          "src": "assets/work_v4/w4-c5-color-03.webp",
+          "fit": "contain",
+          "caption": "J7 studio colorway 03",
+          "alt": "JAECOO J7 official studio colorway render 03"
+        },
+        {
+          "src": "assets/work_v4/w4-c5-color-04.webp",
+          "fit": "contain",
+          "caption": "J7 studio colorway 04",
+          "alt": "JAECOO J7 official studio colorway render 04"
+        },
+        {
+          "src": "assets/work_v4/w4-c5-color-05.webp",
+          "fit": "contain",
+          "caption": "J7 studio colorway 05",
+          "alt": "JAECOO J7 official studio colorway render 05"
+        },
+        {
+          "src": "assets/work_v4/w4-c5-color-06.webp",
+          "fit": "contain",
+          "caption": "J7 studio colorway 06",
+          "alt": "JAECOO J7 official studio colorway render 06"
+        },
+        {
+          "src": "assets/work_v4/w4-c5-color-twotone.webp",
+          "fit": "contain",
+          "caption": "J7 Two-Tone White studio colorway",
+          "alt": "JAECOO J7 official Two-Tone White studio colorway render"
+        }
+      ]
+    }
+  ]
+}

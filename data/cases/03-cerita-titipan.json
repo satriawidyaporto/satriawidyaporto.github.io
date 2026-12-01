@@ -1,0 +1,39 @@
+{
+  "id": "cerita-titipan",
+  "order": 3,
+  "visible": true,
+  "label": "Case 3",
+  "title": "Cerita Titipan: an AI-assisted horror YouTube channel",
+  "meta": "2026, AI video",
+  "challenge": "Produce 15 to 20 minute narrated horror episodes from viewer-submitted stories, as basically a one-person team.",
+  "workflow": "Viewer story → AI script draft for the host → shot list and visual brief → AI illustrations in a 35mm film-still style → motion and edit → thumbnail and title review → upload.",
+  "result": "A running channel with a consistent visual identity and a repeatable episode pipeline.",
+  "aiVsMe": "AI drafted scripts and generated visuals. Story choice, visual direction, thumbnails and final cut were mine.",
+  "mediaType": "image-grid-2x2",
+  "media": [
+    {
+      "kind": "image",
+      "src": "assets/ceti/ceti-ep04-thumb.webp",
+      "caption": "Episode 4 YouTube thumbnail",
+      "alt": "Cerita Titipan Episode 4 published YouTube thumbnail"
+    },
+    {
+      "kind": "image",
+      "src": "assets/ceti/ceti-ep03-thumb.webp",
+      "caption": "Episode 3 YouTube thumbnail",
+      "alt": "Cerita Titipan Episode 3 published YouTube thumbnail"
+    },
+    {
+      "kind": "image",
+      "src": "assets/ceti/ceti-ep05-still-s12.webp",
+      "caption": "Episode 5 35mm film-still illustration",
+      "alt": "Cerita Titipan Episode 5 atmospheric room still illustration"
+    },
+    {
+      "kind": "image",
+      "src": "assets/ceti/ceti-ep05-still-s05.webp",
+      "caption": "Episode 5 scene still",
+      "alt": "Cerita Titipan Episode 5 dimly lit scene illustration"
+    }
+  ]
+}

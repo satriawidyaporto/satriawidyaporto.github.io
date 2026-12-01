@@ -1,0 +1,108 @@
+{
+  "id": "creative-haven",
+  "order": 6,
+  "visible": true,
+  "label": "Case 6",
+  "title": "Creative Haven: agency rebrand, custom type & pitch system",
+  "meta": "2026, brand identity & type design",
+  "challenge": "Build a distinct agency identity from scratch that steers clear of generic corporate templates, pairing a warm, handwritten scrapbook personality with a clear services pitch deck and social grid.",
+  "workflow": "Brand positioning and tone rules \u2192 AI assistants explore palettes and draft guidelines \u2192 I reject safe cliches and lock the visual direction \u2192 custom wordmarks, three bespoke display fonts and a 7-slide scrapbook profile deck are built and checked via contact sheets \u2192 extended into a social grid and case study carousel system.",
+  "result": "A complete brand and sales kit: custom wordmarks and avatars, three original display fonts, a brand guideline deck, a 7-slide services profile deck and an IG intro carousel system.",
+  "aiVsMe": "AI assistants drafted guideline copy, explored layouts, generated font glyphs and compiled deck iterations. Taste direction, rejecting cliche palettes, wordmark polish and final approval were mine.",
+  "mediaType": "slide-grid-3",
+  "media": [
+    {
+      "title": "Identity, Wordmarks & Avatars",
+      "slides": [
+        {
+          "src": "assets/work_v4/w4-c6-logo-final.webp",
+          "fit": "contain",
+          "caption": "Master lockup, avatar & dark/light tests",
+          "alt": "Creative Haven final stacked wordmark and monogram contrast approval board"
+        },
+        {
+          "src": "assets/work_v4/w4-c6-wordmark-playful.webp",
+          "fit": "contain",
+          "caption": "Playful wordmark v2 optical scale sheet",
+          "alt": "Creative Haven playful wordmark v2 clear space and scaling review board"
+        },
+        {
+          "src": "assets/work_v4/w4-c6-ig-avatar.webp",
+          "fit": "contain",
+          "caption": "IG profile & Threads avatar board",
+          "alt": "Creative Haven circular H monogram avatar previews across dark and light social themes"
+        }
+      ]
+    },
+    {
+      "title": "Brand Guideline & Services Deck v7",
+      "slides": [
+        {
+          "src": "assets/work_v4/w4-c6-deck-s01.webp",
+          "fit": "contain",
+          "caption": "Services Deck v7 rev6 cover slide",
+          "alt": "Creative Haven Agency Profile and Services Deck v7 rev6 cobalt cover slide"
+        },
+        {
+          "src": "assets/work_v4/w4-c6-deck-s02.webp",
+          "fit": "contain",
+          "caption": "One studio, brief to broadcast + core team",
+          "alt": "Creative Haven studio intro and 5-person core creative team slide"
+        },
+        {
+          "src": "assets/work_v4/w4-c6-deck-s04.webp",
+          "fit": "contain",
+          "caption": "33 brands experience wall (slide 04)",
+          "alt": "Creative Haven client logo wall featuring 33 automotive, beauty and FMCG brands"
+        },
+        {
+          "src": "assets/work_v4/w4-c6-deck-s05.webp",
+          "fit": "contain",
+          "caption": "Selected campaign proof showcase",
+          "alt": "Creative Haven selected campaign and Reels visual case highlight slide"
+        },
+        {
+          "src": "assets/work_v4/w4-c6-bg-p01.webp",
+          "fit": "contain",
+          "caption": "Brand Guideline Deck v4 cover",
+          "alt": "Creative Haven Brand Guideline v4 cover page"
+        },
+        {
+          "src": "assets/work_v4/w4-c6-bg-p08.webp",
+          "fit": "contain",
+          "caption": "Six riso-print signature colors",
+          "alt": "Creative Haven riso cobalt, fluoro rose, warm zine paper and press ink color palette"
+        },
+        {
+          "src": "assets/work_v4/w4-c6-bg-p11.webp",
+          "fit": "contain",
+          "caption": "Haven Hand v4 custom live font spec",
+          "alt": "Creative Haven custom handwritten display font specification sheet"
+        }
+      ]
+    },
+    {
+      "title": "IG Intro Carousel System (v5 Final)",
+      "slides": [
+        {
+          "src": "assets/work_v4/w4-c6-ig-s1.webp",
+          "fit": "cover",
+          "caption": "Intro carousel slide 1: Scrapbook sticker cover",
+          "alt": "Creative Haven IG rebrand intro carousel slide 1 with scrapbook sticker collage"
+        },
+        {
+          "src": "assets/work_v4/w4-c6-ig-s2.webp",
+          "fit": "cover",
+          "caption": "Intro carousel slide 2: Sini Dibantuin",
+          "alt": "Creative Haven IG rebrand intro carousel slide 2 in cobalt blue with Haven Hand display type"
+        },
+        {
+          "src": "assets/work_v4/w4-c6-bg-p18.webp",
+          "fit": "contain",
+          "caption": "IG Carousel 4:5 pacing & template spec",
+          "alt": "Creative Haven 4:5 Instagram carousel cover hook, body and CTA template guide"
+        }
+      ]
+    }
+  ]
+}

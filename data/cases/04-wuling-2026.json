@@ -1,0 +1,126 @@
+{
+  "id": "wuling-2026",
+  "order": 4,
+  "visible": true,
+  "label": "Case 4",
+  "title": "Wuling 2026: one campaign, every touchpoint",
+  "meta": "2026, campaign system",
+  "challenge": "Roll out national seasonal promos, regional dealership materials and exhibition booths for Wuling across print, social and live streams without losing visual consistency.",
+  "workflow": "Master key visual locked first \u2192 adapted into print flyers, X-banners, social carousels and booth KT boards \u2192 official car photography, logos and legal disclaimers locked by hand.",
+  "result": "Cohesive multi-format campaign systems shipped for Ramadan 2026, April Promo and the 10-board GJAW 2026 exhibition lineup.",
+  "aiVsMe": "AI helped with background extensions and draft layout prep. Visual system, typography, car placement and brand compliance were mine.",
+  "mediaType": "slide-grid-3",
+  "media": [
+    {
+      "title": "Ramadan 2026 Campaign",
+      "slides": [
+        {
+          "src": "assets/work_v4/w4-c4-ram-flyer.webp",
+          "fit": "cover",
+          "caption": "Tenang Bersama Wuling A4 promotional flyer",
+          "alt": "Wuling Ramadan 2026 Tenang Bersama Wuling A4 print flyer"
+        },
+        {
+          "src": "assets/work_v4/w4-c4-ram-landscape.webp",
+          "fit": "contain",
+          "caption": "Ramadan 2026 master landscape key visual",
+          "alt": "Tenang Bersama Wuling 2026 horizontal master campaign key visual"
+        },
+        {
+          "src": "assets/work_v4/w4-c4-ram-s1.webp",
+          "fit": "cover",
+          "caption": "Bengkel Siaga Mudik 2026 carousel cover",
+          "alt": "Wuling Ramadan 2026 Bengkel Siaga Mudik Instagram carousel slide 1"
+        },
+        {
+          "src": "assets/work_v4/w4-c4-ram-s2.webp",
+          "fit": "cover",
+          "caption": "24-hour dealer network directory",
+          "alt": "Wuling 24-hour dealer service directory carousel slide 2"
+        },
+        {
+          "src": "assets/work_v4/w4-c4-ram-s3.webp",
+          "fit": "cover",
+          "caption": "8-hour regional dealer directory",
+          "alt": "Wuling 8-hour dealer service directory carousel slide 3"
+        },
+        {
+          "src": "assets/work_v4/w4-c4-ram-s4.webp",
+          "fit": "cover",
+          "caption": "Ramadan service promo closing slide",
+          "alt": "Tenang Bersama Wuling 2026 service promo offer carousel slide 4"
+        }
+      ]
+    },
+    {
+      "title": "Promo April 2026 Rollout",
+      "slides": [
+        {
+          "src": "assets/work_v4/w4-c4-apr-flyer.webp",
+          "fit": "cover",
+          "caption": "April Power Deals A4 print flyer",
+          "alt": "Wuling April 2026 Power Deals A4 dealer handout flyer"
+        },
+        {
+          "src": "assets/work_v4/w4-c4-apr-poster.webp",
+          "fit": "contain",
+          "caption": "April Power Deals vertical event poster",
+          "alt": "Wuling April 2026 Power Deals full vertical promotional poster"
+        },
+        {
+          "src": "assets/work_v4/w4-c4-apr-xbanner.webp",
+          "fit": "contain",
+          "caption": "April Power Deals 120x60 X-Banner",
+          "alt": "Wuling April 2026 Power Deals 120x60 exhibition X-Banner print layout"
+        }
+      ]
+    },
+    {
+      "title": "GJAW 2026 Exhibition KT Boards",
+      "slides": [
+        {
+          "src": "assets/work_v4/w4-c4-gjaw-00.webp",
+          "fit": "contain",
+          "caption": "10-board GJAW 2026 booth lineup preview",
+          "alt": "Complete 10-board Wuling GJAW 2026 exhibition KT board overview"
+        },
+        {
+          "src": "assets/work_v4/w4-c4-gjaw-01-airev.webp",
+          "fit": "contain",
+          "caption": "KT Board 01: Wuling Air ev",
+          "alt": "GJAW 2026 die-cut booth KT board for Wuling Air ev"
+        },
+        {
+          "src": "assets/work_v4/w4-c4-gjaw-02-binguo.webp",
+          "fit": "contain",
+          "caption": "KT Board 02: Wuling BinGuo EV",
+          "alt": "GJAW 2026 die-cut booth KT board for Wuling BinGuo EV"
+        },
+        {
+          "src": "assets/work_v4/w4-c4-gjaw-03-cloud.webp",
+          "fit": "contain",
+          "caption": "KT Board 03: Wuling Cloud EV",
+          "alt": "GJAW 2026 die-cut booth KT board for Wuling Cloud EV"
+        },
+        {
+          "src": "assets/work_v4/w4-c4-gjaw-04-darion.webp",
+          "fit": "contain",
+          "caption": "KT Board 04: Wuling Darion",
+          "alt": "GJAW 2026 die-cut booth KT board for Wuling Darion"
+        },
+        {
+          "src": "assets/work_v4/w4-c4-gjaw-05-eksion.webp",
+          "fit": "contain",
+          "caption": "KT Board 05: Wuling Eksion",
+          "alt": "GJAW 2026 die-cut booth KT board for Wuling Eksion"
+        },
+        {
+          "src": "assets/work_v4/w4-c4-gjaw-10-aira.webp",
+          "fit": "contain",
+          "caption": "KT Board 10: Wuling Aira EV",
+          "alt": "GJAW 2026 die-cut booth KT board for Wuling Aira EV"
+        }
+      ]
+    }
+  ]
+}

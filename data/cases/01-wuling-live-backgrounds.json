@@ -1,0 +1,35 @@
+{
+  "id": "wuling-live-backgrounds",
+  "order": 1,
+  "visible": true,
+  "label": "Case 1",
+  "title": "Wuling: live-stream backgrounds",
+  "meta": "2026, motion",
+  "challenge": "Wuling's TikTok Live needed moving backgrounds per car model that highlight features while the host talks, in the brand look, for several models.",
+  "workflow": "Approved key visuals and feature list → AI breaks it into a motion brief → code-based animation (Remotion) renders the loops → I check pacing, readability on mobile and brand accuracy.",
+  "result": "Seamless live-stream backgrounds for Aira, Eksion and Darion, reusable for every live session.",
+  "aiVsMe": "AI built the animation and variants. Layout, timing and brand checks were mine.",
+  "mediaType": "video-reel-grid",
+  "media": [
+    {
+      "kind": "video",
+      "src": "assets/media/wuling-aira-loop.mp4",
+      "poster": "assets/media/wuling-aira-poster.webp",
+      "caption": "Aira EV live-stream background",
+      "alt": "Wuling Aira EV TikTok Live animated live-stream background"
+    },
+    {
+      "kind": "video",
+      "src": "assets/media/wuling-darion-loop.mp4",
+      "poster": "assets/media/wuling-darion-poster.webp",
+      "caption": "Darion live-stream background",
+      "alt": "Wuling Darion TikTok Live animated live-stream background"
+    },
+    {
+      "kind": "image",
+      "src": "assets/media/wuling-eksion-poster.webp",
+      "caption": "Eksion live-stream background frame",
+      "alt": "Wuling Eksion TikTok Live animated live-stream background frame"
+    }
+  ]
+}

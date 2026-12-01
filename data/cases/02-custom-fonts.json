@@ -1,0 +1,36 @@
+{
+  "id": "custom-fonts",
+  "order": 2,
+  "visible": true,
+  "label": "Case 2",
+  "title": "Custom fonts: KomikPop, CurlZine, NekoStar",
+  "meta": "2026, type design",
+  "challenge": "Projects kept needing display fonts with a specific personality that stock fonts didn't have.",
+  "workflow": "Visual spec and pilot letters → AI-assisted glyph production into editable vector outlines → built into installable font files → specimen review and fixes.",
+  "result": "3 complete display fonts (static and variable), ready to use in real projects.",
+  "aiVsMe": "AI produced and built the glyph set. Character design, spacing and final QC were mine.",
+  "mediaType": "font-specimens",
+  "fonts": [
+    {
+      "family": "KomikPop",
+      "tag": "Bubbly Comic · Variable 400-800",
+      "file": "assets/fonts/KomikPop-Variable.woff2",
+      "sample": "Cosmic Pop! 2026",
+      "charset": "Aa Bb Cc Dd Ee Ff Gg 0123456789 !?"
+    },
+    {
+      "family": "CurlZine",
+      "tag": "Whimsical Curly · Variable 400-800",
+      "file": "assets/fonts/CurlZine-Variable.woff2",
+      "sample": "Sun Kissed Zine!",
+      "charset": "Aa Bb Cc Dd Ee Ff Gg 0123456789 !?"
+    },
+    {
+      "family": "NekoStar",
+      "tag": "Cute Handwritten · Variable 400-800",
+      "file": "assets/fonts/NekoStar-Variable.woff2",
+      "sample": "Mochi Star! 100%",
+      "charset": "Aa Bb Cc Dd Ee Ff Gg 0123456789 !?"
+    }
+  ]
+}

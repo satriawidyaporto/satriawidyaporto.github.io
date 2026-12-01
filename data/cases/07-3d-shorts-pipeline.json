@@ -1,0 +1,88 @@
+{
+  "id": "3d-shorts-pipeline",
+  "order": 7,
+  "visible": true,
+  "label": "Case 7",
+  "title": "Automated 3D & code-driven Shorts pipeline",
+  "meta": "2026, 3D & AI video R&D",
+  "challenge": "Test whether a solo designer can ship educational vertical 3D explainers (including a 58-second honeybee anatomy short and procedural dam lookdev studies) quickly, without manually keyframing every shot.",
+  "workflow": "Script and pacing benchmark \u2192 AI assistants draft narration, test four voice-over options and map a 12-shot storyboard \u2192 procedural 3D scenes and lookdev passes (Three.js and Blender) plus AI motion clips \u2192 contact-sheet inspection for pacing and legibility \u2192 final 1080x1920 vertical cut.",
+  "result": "A repeatable 3D and AI-assisted vertical video pipeline proven across full pilot exports, complete with lookdev before/after frames, voice tests and storyboard contact sheets.",
+  "aiVsMe": "AI assistants handled script drafting, voice-over synthesis, storyboard framing and procedural scene code. Pacing rhythm, lookdev quality bar, shot selection and final edit review were mine.",
+  "flowDiagram": [
+    {
+      "num": "01",
+      "title": "Script & VO",
+      "note": "AI narration & voice test"
+    },
+    {
+      "num": "02",
+      "title": "12-Shot Storyboard",
+      "note": "pacing & framing map"
+    },
+    {
+      "num": "03",
+      "title": "3D Procedural & Lookdev",
+      "note": "Three.js, Blender & AI clips"
+    },
+    {
+      "num": "04",
+      "title": "Contact Sheet QC",
+      "note": "Human gate",
+      "highlight": true
+    },
+    {
+      "num": "05",
+      "title": "Final 9:16 Cut",
+      "note": "1080x1920 vertical export"
+    }
+  ],
+  "mediaType": "video-reel-grid",
+  "media": [
+    {
+      "kind": "video",
+      "src": "assets/media/shorts-honeybee-loop.mp4",
+      "poster": "assets/media/shorts-honeybee-poster.webp",
+      "caption": "Honeybee Anatomy 3D Short (54s loop)",
+      "alt": "Automated 3D procedural honeybee anatomy vertical explainer short"
+    },
+    {
+      "kind": "video-carousel",
+      "title": "3D Dam Procedural Lookdev",
+      "slides": [
+        {
+          "kind": "video",
+          "src": "assets/media/shorts-dam-lookdev.mp4",
+          "poster": "assets/media/shorts-dam-poster.webp",
+          "caption": "Code-driven 3D dam lookdev loop",
+          "alt": "Procedural Blender and Three.js industrial dam lookdev vertical animation"
+        },
+        {
+          "kind": "image",
+          "src": "assets/work_v4/w4-c7-dam-before-after.webp",
+          "fit": "cover",
+          "caption": "Lookdev benchmark: Before vs After pass",
+          "alt": "3D dam procedural lookdev before and after material lighting comparison frame"
+        }
+      ]
+    },
+    {
+      "kind": "image-carousel",
+      "title": "Storyboard & Contact Sheet",
+      "slides": [
+        {
+          "src": "assets/work_v4/w4-c7-bee-storyboard.webp",
+          "fit": "contain",
+          "caption": "12-shot storyboard pacing map",
+          "alt": "Honeybee anatomy vertical video 12-shot storyboard layout sheet"
+        },
+        {
+          "src": "assets/work_v4/w4-c7-bee-contact-sheet.webp",
+          "fit": "contain",
+          "caption": "Final render contact sheet QC",
+          "alt": "Honeybee anatomy final rendered frames contact sheet for pacing and caption inspection"
+        }
+      ]
+    }
+  ]
+}
