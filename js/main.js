@@ -299,105 +299,207 @@
   var lightboxClose = document.getElementById('lightboxClose');
   var lightboxPrev = document.getElementById('lightboxPrev');
   var lightboxNext = document.getElementById('lightboxNext');
-  var reel = document.querySelector('.hero-reel');
-  if (reel) {
-    var viewport = reel.querySelector('.hero-reel-viewport');
-    var track = reel.querySelector('.hero-reel-track');
+  // Keep both scrollers in the middle of repeated content, so either edge wraps.
+  function setupMarquee(viewport, track, toggle, speed) {
     var original = track.firstElementChild;
-    var duplicate = original.cloneNode(true);
     var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var toggle = reel.querySelector('.hero-reel-toggle');
-    var paused = motion.matches;
+    var clones = [];
+    var period = 0;
+    var paused = false;
     var hovered = false;
-    var interacting = false;
+    var pointer = null;
+    var dragX = 0;
+    var dragging = false;
+    var suppressClick = false;
+    var touchActive = false;
     var resumeAfter = 0;
     var lastFrame = 0;
     var fraction = 0;
+    var lastWrittenScroll = 0;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var video = entry.target;
+        if (entry.isIntersecting && !motion.matches) video.play().catch(function () {});
+        else video.pause();
+      });
+    }, {threshold: 0.05});
 
-    duplicate.setAttribute('aria-hidden', 'true');
-    duplicate.querySelectorAll('button').forEach(function (button) {
-      button.tabIndex = -1;
-    });
+    function writeScroll(left) {
+      viewport.scrollLeft = left;
+      lastWrittenScroll = viewport.scrollLeft;
+    }
 
-    function updateReel() {
-      if (motion.matches) {
-        duplicate.remove();
-      } else if (!duplicate.isConnected) {
-        track.append(duplicate);
+    function loop(left) {
+      return period + ((left % period) + period) % period;
+    }
+
+    function observeVideos(group) {
+      group.querySelectorAll('video').forEach(function (video) {
+        observer.observe(video);
+      });
+    }
+
+    function cloneGroup() {
+      var clone = original.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('button, a[href]').forEach(function (control) {
+        control.tabIndex = -1;
+      });
+      clones.push(clone);
+      return clone;
+    }
+
+    function measure() {
+      var width = original.offsetWidth;
+      if (!width) return;
+      var phase = period ? (viewport.scrollLeft % period) / period : 0;
+      var after = Math.ceil(viewport.clientWidth / width);
+      if (clones.length !== after + 1) {
+        clones.forEach(function (clone) {
+          clone.querySelectorAll('video').forEach(function (video) {
+            observer.unobserve(video);
+            video.pause();
+          });
+          clone.remove();
+        });
+        clones = [];
+        track.prepend(cloneGroup());
+        for (var i = 0; i < after; i++) track.append(cloneGroup());
+        clones.forEach(observeVideos);
       }
+      if (period !== width || viewport.scrollLeft < width) {
+        period = width;
+        writeScroll(period + Math.floor(phase * period));
+      }
+    }
+
+    function defer() {
+      resumeAfter = performance.now() + 1350;
+    }
+
+    function updateButton() {
+      if (!toggle) return;
       toggle.hidden = motion.matches;
       toggle.textContent = paused ? 'Play reel' : 'Pause reel';
     }
 
-    toggle.addEventListener('click', function () {
-      paused = !paused;
-      updateReel();
-    });
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        paused = !paused;
+        updateButton();
+      });
+    }
     motion.addEventListener('change', function () {
-      paused = motion.matches;
-      updateReel();
+      updateButton();
+      track.querySelectorAll('video').forEach(function (video) {
+        video.pause();
+        observer.unobserve(video);
+        observer.observe(video);
+      });
     });
+
     viewport.addEventListener('pointerenter', function (event) {
       if (event.pointerType === 'mouse') hovered = true;
     });
     viewport.addEventListener('pointerleave', function () {
       hovered = false;
     });
-    viewport.addEventListener('pointerdown', function () {
-      interacting = true;
+    viewport.addEventListener('pointerdown', function (event) {
+      if (event.pointerType === 'touch') {
+        touchActive = true;
+        return;
+      }
+      if (event.button !== 0) return;
+      pointer = event.pointerId;
+      dragX = event.clientX;
+      dragging = false;
+      suppressClick = false;
     });
-    function endInteraction() {
-      if (!interacting) return;
-      interacting = false;
-      resumeAfter = performance.now() + 2500;
+    window.addEventListener('pointermove', function (event) {
+      if (event.pointerId !== pointer || !period) return;
+      var delta = dragX - event.clientX;
+      if (!dragging && Math.abs(delta) < 5) return;
+      if (!dragging) {
+        dragging = true;
+        viewport.setPointerCapture(pointer);
+        viewport.classList.add('is-dragging');
+      }
+      event.preventDefault();
+      writeScroll(loop(viewport.scrollLeft + delta));
+      dragX = event.clientX;
+    }, {passive: false});
+    function release(event) {
+      if (event.pointerType === 'touch' && touchActive) {
+        touchActive = false;
+        defer();
+      }
+      if (event.pointerId !== pointer) return;
+      suppressClick = dragging && event.type === 'pointerup';
+      viewport.classList.remove('is-dragging');
+      dragging = false;
+      pointer = null;
+      defer();
     }
-    window.addEventListener('pointerup', endInteraction);
-    window.addEventListener('pointercancel', endInteraction);
-    viewport.addEventListener('wheel', function () {
-      resumeAfter = performance.now() + 2500;
-    }, { passive: true });
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    viewport.addEventListener('dragstart', function (event) {
+      event.preventDefault();
+    });
+    viewport.addEventListener('click', function (event) {
+      if (!suppressClick) return;
+      suppressClick = false;
+      if (!event.detail) return;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+    viewport.addEventListener('wheel', function (event) {
+      var delta = event.deltaX || (event.shiftKey ? event.deltaY : 0);
+      if (!period || !delta || event.ctrlKey) return;
+      event.preventDefault();
+      if (event.deltaMode === 1) delta *= 16;
+      if (event.deltaMode === 2) delta *= viewport.clientWidth;
+      writeScroll(loop(viewport.scrollLeft + delta));
+      defer();
+    }, {passive: false});
+    viewport.addEventListener('scroll', function () {
+      if (!period || viewport.scrollLeft === lastWrittenScroll) return;
+      defer();
+      if (viewport.scrollLeft < period || viewport.scrollLeft >= 2 * period) {
+        writeScroll(loop(viewport.scrollLeft));
+      }
+    }, {passive: true});
 
-    function animateReel(now) {
+    function animate(now) {
       var elapsed = Math.min(now - lastFrame, 40);
       lastFrame = now;
-      if (!motion.matches && !paused && !hovered && !interacting &&
+      if (period && !paused && !motion.matches && !hovered && pointer === null && !touchActive &&
           now >= resumeAfter && lightbox.hidden && !viewport.matches(':has(:focus-visible)')) {
-        fraction += elapsed * 0.034;
-        var distance = Math.floor(fraction);
-        if (distance) {
-          viewport.scrollLeft = (viewport.scrollLeft + distance) % original.offsetWidth;
-          fraction -= distance;
+        fraction += elapsed * speed;
+        var pixels = Math.floor(fraction);
+        if (pixels) {
+          writeScroll(loop(viewport.scrollLeft + pixels));
+          fraction -= pixels;
         }
       }
-      window.requestAnimationFrame(animateReel);
+      window.requestAnimationFrame(animate);
     }
 
-    var reelVideos = Array.from(original.querySelectorAll('video'))
-      .concat(Array.from(duplicate.querySelectorAll('video')));
-    var videoObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting && !motion.matches) {
-          entry.target.play().catch(function () {});
-        } else {
-          entry.target.pause();
-        }
-      });
-    }, { root: viewport, threshold: 0.05 });
-    reelVideos.forEach(function (video) {
-      video.autoplay = false;
-      videoObserver.observe(video);
-    });
-    motion.addEventListener('change', function () {
-      reelVideos.forEach(function (video) {
-        video.pause();
-        videoObserver.unobserve(video);
-        videoObserver.observe(video);
-      });
-    });
-
-    updateReel();
-    window.requestAnimationFrame(animateReel);
+    observeVideos(original);
+    updateButton();
+    var resizeObserver = new ResizeObserver(measure);
+    resizeObserver.observe(viewport);
+    resizeObserver.observe(original);
+    measure();
+    window.requestAnimationFrame(animate);
   }
+
+  var reel = document.querySelector('.hero-reel');
+  if (reel) {
+    setupMarquee(reel.querySelector('.hero-reel-viewport'), reel.querySelector('.hero-reel-track'),
+      reel.querySelector('.hero-reel-toggle'), 0.034);
+  }
+  var journey = document.querySelector('.journey-marquee');
+  if (journey) setupMarquee(journey, journey.querySelector('.journey-marquee-track'), null, 0.038);
 
   var allZoomButtons = Array.prototype.slice.call(document.querySelectorAll('[data-zoom-src]:not(.hero-reel-card)'));
   var activeSlides = [];

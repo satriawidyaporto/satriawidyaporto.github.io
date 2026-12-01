@@ -278,43 +278,6 @@
     ]
   },
   {
-    "title": "IMIKI TikTok Live",
-    "brandId": "imiki",
-    "category": "events-tech",
-    "items": [
-      {
-        "src": "assets/work_v4/w4-g08-imiki-watch1.webp",
-        "fit": "contain",
-        "caption": "IMIKI Smartwatch Black Red render",
-        "alt": "IMIKI smartwatch black and red strap studio product render"
-      },
-      {
-        "src": "assets/work_v4/w4-g08-imiki-watch2.webp",
-        "fit": "contain",
-        "caption": "IMIKI Smartwatch Gold Blue render",
-        "alt": "IMIKI smartwatch gold bezel and navy strap studio product render"
-      },
-      {
-        "src": "assets/work_v4/w4-g08-imiki-buds.webp",
-        "fit": "contain",
-        "caption": "IMIKI Wireless Buds Sky Blue",
-        "alt": "IMIKI translucent sky blue wireless earbuds studio render"
-      },
-      {
-        "src": "assets/work_v4/w4-g08-imiki-host1.webp",
-        "fit": "contain",
-        "caption": "Smart wearables host backdrop",
-        "alt": "IMIKI smart watch, earbuds and AR glasses live host background visual"
-      },
-      {
-        "src": "assets/work_v4/w4-g08-imiki-host2.webp",
-        "fit": "cover",
-        "caption": "TikTok Live promo overlay frame",
-        "alt": "IMIKI TikTok Live broadcast promo badges and MT2/T12 SE specs overlay"
-      }
-    ]
-  },
-  {
     "title": "Hisense thumbnails",
     "brandId": "hisense",
     "category": "events-tech",
@@ -424,7 +387,7 @@
     "items": [
       {
         "src": "assets/work_v4/w4-g12-ladha-halotadha.webp",
-        "fit": "cover",
+        "fit": "contain",
         "caption": "Halo Tadha! bento showcase feed",
         "alt": "Ladha Catering Halo Tadha bento meal showcase Instagram feed"
       },
@@ -442,13 +405,13 @@
       },
       {
         "src": "assets/work_v4/w4-g12-ladha-mila.webp",
-        "fit": "cover",
+        "fit": "contain",
         "caption": "MILA operational launch announcement",
         "alt": "Ladha Catering January operational opening calendar Instagram feed"
       },
       {
         "src": "assets/work_v4/w4-g12-ladha-natal.webp",
-        "fit": "cover",
+        "fit": "contain",
         "caption": "Christmas & New Year greeting card",
         "alt": "Ladha Catering Selamat Natal dan Tahun Baru festive Instagram feed"
       }
