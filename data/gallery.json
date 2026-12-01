@@ -416,5 +416,285 @@
         "alt": "Ladha Catering Selamat Natal dan Tahun Baru festive Instagram feed"
       }
     ]
+  },
+  {
+    "title": "OSRAM & Panasonic",
+    "brandId": "osram-panasonic",
+    "category": "events-tech",
+    "items": [
+      {
+        "src": "assets/work_v5/osram-endcap.webp",
+        "fit": "contain",
+        "caption": "I designed a shared retail endcap for OSRAM and Panasonic.",
+        "alt": "Full 3D render of the OSRAM and Panasonic endcap",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/osram-side.webp",
+        "fit": "contain",
+        "caption": "OSRAM side in 3D",
+        "alt": "Retail endcap render from the OSRAM side",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/panasonic-side.webp",
+        "fit": "contain",
+        "caption": "Panasonic side in 3D",
+        "alt": "Retail endcap render from the Panasonic side",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/osram-flat.webp",
+        "fit": "contain",
+        "caption": "OSRAM production artwork",
+        "alt": "Flat OSRAM endcap artwork",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/panasonic-flat.webp",
+        "fit": "contain",
+        "caption": "Panasonic production artwork",
+        "alt": "Flat Panasonic endcap artwork",
+        "pos": ""
+      }
+    ]
+  },
+  {
+    "title": "SANY Finance Inauguration",
+    "brandId": "sany-finance",
+    "category": "events-tech",
+    "items": [
+      {
+        "src": "assets/work_v5/sany-kv.webp",
+        "fit": "contain",
+        "caption": "I designed the key visual for the SANY Finance launch.",
+        "alt": "SANY Finance inauguration and market launch key visual",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/sany-reels.webp",
+        "fit": "contain",
+        "caption": "Square Reels cover",
+        "alt": "Square Reels cover for the SANY Finance launch",
+        "pos": ""
+      }
+    ]
+  },
+  {
+    "title": "LiuGong 1st Anniversary",
+    "brandId": "liugong-anniversary",
+    "category": "events-tech",
+    "items": [
+      {
+        "src": "assets/work_v5/liugong-milestone.webp",
+        "fit": "contain",
+        "caption": "I designed wall graphics for LiuGong Finance’s first anniversary.",
+        "alt": "LiuGong company milestone wall mockup",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/liugong-office.webp",
+        "fit": "contain",
+        "caption": "Office installation concept",
+        "alt": "LiuGong office mockup with hanging brand graphics",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/liugong-values.webp",
+        "fit": "contain",
+        "caption": "Company values wall mockup",
+        "alt": "LiuGong company values graphics installed in a wall mockup",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/liugong-wall.webp",
+        "fit": "contain",
+        "caption": "Reception wall print artwork",
+        "alt": "LiuGong reception wall artwork with vision and mission",
+        "pos": ""
+      }
+    ]
+  },
+  {
+    "title": "PT Insan Kreasi Solusi",
+    "brandId": "iks",
+    "category": "agency-fmcg",
+    "items": [
+      {
+        "src": "assets/work_v5/iks-01-cover.webp",
+        "fit": "contain",
+        "caption": "Company profile cover",
+        "alt": "PT Insan Kreasi Solusi: Company profile cover",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/iks-02-about.webp",
+        "fit": "contain",
+        "caption": "Company overview spread",
+        "alt": "PT Insan Kreasi Solusi: Company overview spread",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/iks-03-vision.webp",
+        "fit": "contain",
+        "caption": "Vision and mission layout",
+        "alt": "PT Insan Kreasi Solusi: Vision and mission layout",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/iks-04-policy.webp",
+        "fit": "contain",
+        "caption": "Quality policy highlight",
+        "alt": "PT Insan Kreasi Solusi: Quality policy highlight",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/iks-05-workflow.webp",
+        "fit": "contain",
+        "caption": "Integrated pest management workflow",
+        "alt": "PT Insan Kreasi Solusi: Integrated pest management workflow",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/iks-06-equipment.webp",
+        "fit": "contain",
+        "caption": "Pest control equipment showcase",
+        "alt": "PT Insan Kreasi Solusi: Pest control equipment showcase",
+        "pos": ""
+      }
+    ]
+  },
+  {
+    "title": "Satu Rainforest Coffee",
+    "brandId": "satu-rainforest",
+    "category": "agency-fmcg",
+    "items": [
+      {
+        "src": "assets/work_v5/satu-mandailing.webp",
+        "fit": "contain",
+        "caption": "I designed packaging and cups for Satu Rainforest Coffee.",
+        "alt": "Golden Mandailing coffee pack front artwork",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/satu-toraja.webp",
+        "fit": "contain",
+        "caption": "Toraja pack front",
+        "alt": "Toraja coffee pack front artwork",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/satu-kintamani.webp",
+        "fit": "contain",
+        "caption": "Bali Kintamani pack front",
+        "alt": "Bali Kintamani coffee pack front artwork",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/satu-gayo.webp",
+        "fit": "contain",
+        "caption": "Aceh Gayo pack front",
+        "alt": "Aceh Gayo coffee pack front artwork",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/satu-cup-1.webp",
+        "fit": "contain",
+        "caption": "Cup design 1",
+        "alt": "First Satu Rainforest Coffee cup design",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/satu-cup-2.webp",
+        "fit": "contain",
+        "caption": "Cup design 2",
+        "alt": "Second Satu Rainforest Coffee cup design",
+        "pos": ""
+      }
+    ]
+  },
+  {
+    "title": "Wuling Custom Batik",
+    "brandId": "wuling-batik",
+    "category": "wuling",
+    "items": [
+      {
+        "src": "assets/work_v5/wuling-mockup.webp",
+        "fit": "contain",
+        "caption": "I designed a custom batik pattern for Wuling.",
+        "alt": "Wuling batik fabric and matching accessories in a gift set mockup",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/wuling-pattern.webp",
+        "fit": "contain",
+        "caption": "Full batik pattern",
+        "alt": "Full repeating Wuling batik pattern artwork",
+        "pos": ""
+      }
+    ]
+  },
+  {
+    "title": "Ne Zha 2 Event Invitation",
+    "brandId": "ne-zha-2",
+    "category": "events-tech",
+    "items": [
+      {
+        "src": "assets/work_v5/nezha-miso.webp",
+        "fit": "contain",
+        "caption": "I designed the Ne Zha 2 event invitation.",
+        "alt": "Ne Zha 2 event invitation with the Miso Culture logo",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/nezha-smart-ocean.webp",
+        "fit": "contain",
+        "caption": "Smart Ocean invitation version",
+        "alt": "Ne Zha 2 event invitation with the Smart Ocean logo",
+        "pos": ""
+      }
+    ]
+  },
+  {
+    "title": "Kare no Mori",
+    "brandId": "kare-no-mori",
+    "category": "agency-fmcg",
+    "items": [
+      {
+        "src": "assets/work_v5/kare-brand.webp",
+        "fit": "contain",
+        "caption": "I designed Kare no Mori’s brand identity and menu graphics.",
+        "alt": "Kare no Mori primary brand logo",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/kare-green.webp",
+        "fit": "contain",
+        "caption": "Green logo variant",
+        "alt": "Kare no Mori green logo treatment",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/kare-sticker.webp",
+        "fit": "contain",
+        "caption": "Sticker application",
+        "alt": "Kare no Mori round sticker artwork",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/kare-katsu.webp",
+        "fit": "contain",
+        "caption": "What makes Katsu Kare",
+        "alt": "Kare no Mori Katsu Kare explainer design",
+        "pos": ""
+      },
+      {
+        "src": "assets/work_v5/kare-menu.webp",
+        "fit": "contain",
+        "caption": "Katsu Kare rice menu",
+        "alt": "Kare no Mori Katsu Kare rice menu graphic",
+        "pos": ""
+      }
+    ]
   }
 ]
