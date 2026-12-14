@@ -27,7 +27,7 @@ body.modal-open{overflow:hidden}
 .intro,main,.view,.bye{max-width:690px;margin:0 auto;padding-left:24px;padding-right:24px}
 .intro{position:absolute;left:0;right:0;bottom:20px}
 .me{display:flex;gap:14px;align-items:center}
-#pp{width:52px;height:52px;image-rendering:pixelated;border-radius:5px;flex:0 0 auto}
+#pp{width:52px;height:52px;image-rendering:pixelated;border-radius:6px;flex:0 0 auto;display:block;object-fit:cover;border:1px solid #d4f27a38;background:#14231a}
 .me strong{display:block;font-weight:600;font-size:19px;letter-spacing:-.02em;margin-bottom:2px;color:#f3f7f2;text-shadow:0 1px 10px #080d0e,0 0 3px #080d0e}
 .intro .mono{text-shadow:0 1px 8px #080d0e,0 0 3px #080d0e}
 .mono{font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.11em;text-transform:uppercase;color:#8fa596}
@@ -238,7 +238,7 @@ footer{position:relative;margin-top:14px}
   </nav>
   <div class="intro">
     <div class="me">
-      <canvas id="pp" width="32" height="32"></canvas>
+      <img id="pp" src="assets/pp-satria.png" alt="Satria Widya" width="52" height="52">
       <div>
         <strong>Satria Widya</strong>
         <span class="mono" style="color:#c3d3c6">Graphic Designer · AI-Assisted Production · Tangerang</span>
@@ -343,21 +343,9 @@ const smooth=(()=>{
 
 let seed=7;
 const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
-function dither(cv,W,H,pal,fn){
-  cv.width=W;cv.height=H;const x=cv.getContext('2d');
-  for(let j=0;j<H;j++)for(let i=0;i<W;i++){
-    const t=Math.max(0,Math.min(.999,fn(i/W,j/H)))*(pal.length-1),k=Math.floor(t);
-    x.fillStyle=pal[(t-k)>(B[(j%4)*4+i%4]+.5)/16?k+1:k];x.fillRect(i,j,1,1);
-  }
-}
-dither(document.getElementById('pp'),32,32,['#14231a','#4f7a3a','#d4f27a'],(u,v)=>{
-  const head=Math.hypot((u-.5)*1.25,v-.4)<.27, body=v>.7&&Math.hypot((u-.5),(v-1.05)*1.1)<.42;
-  if(head)return v<.27?.12:.95-u*.55; if(body)return .75-u*.4; return .12+v*.12;
-});
 
 const R="assets/";
-const url=s=>R+s;
+const url=s=>s.startsWith("assets/")?s:R+s;
 
 const P=[
   {
@@ -510,13 +498,13 @@ const P=[
     title:"SANY Finance: Inauguration & Commercial Launch",
     short:"Designed the entire 2026 Jakarta launch visual system across stage backdrops, opening banners, VIP invitations, print collateral, and Reels covers.",
     lead:"Full-scale corporate event rollout for PT SANY Indonesia Finance (Oct 26, 2026, Park Hyatt Jakarta), covering stage, venue signage, VIP print, and social video covers.",
-    kpis:[["12","Deliverables"],["Oct 26, 2026","Park Hyatt JKT"],["30%","AI scene prep"]],
+    kpis:[["14","Deliverables"],["Oct 26, 2026","Park Hyatt JKT"],["30%","AI scene prep"]],
     why:"AI helped explore dramatic red-gold industrial lightscapes and extend high-res stage backdrops cleanly across huge venue aspect ratios without losing print sharpness.",
     flow:[
       ["me","Master KV & Brand Lock","Set red-gold industrial visual identity, bilingual EN/CN hierarchy, and official SANY emblem."],
       ["ai","Backdrop & Lighting Prep","Extended wide venue backgrounds and atmospheric glow for 4K stage and tall banners."],
       ["me","Venue & Print Collateral","Built Press Conference backdrop, opening/inside banners, VIP invite, table card, cue card, and QR poster."],
-      ["me","Social Reels System","Designed Square launch cover plus Pt. 1-3 vertical recap covers with consistent typography."]
+      ["me","Social Reels System","Designed Square launch cover plus vertical BTS and host recap Reels covers (Miss Sherly, Mas Bowo, Rizky)."]
     ],
     media:[
       {type:"img",src:"work_v5/sany-kv.webp",cap:"Main KV: Official Inauguration & Commercial Market Launch (Oct 26, 2026)"},
@@ -528,9 +516,11 @@ const P=[
       {type:"img",src:"sany/sany-cue-card.webp",cap:"Stage MC & host cue card"},
       {type:"img",src:"sany/sany-poster-piuphoto.webp",cap:"PiuPhoto live gallery QR A3 poster"},
       {type:"img",src:"work_v5/sany-reels.webp",cap:"Square launch Reels cover"},
-      {type:"img",src:"sany/sany-cover-reels-pt1.webp",cap:"Event recap Reels cover Pt. 1"},
-      {type:"img",src:"sany/sany-cover-reels-pt2.webp",cap:"Event recap Reels cover Pt. 2"},
-      {type:"img",src:"sany/sany-cover-reels-pt3.webp",cap:"Event recap Reels cover Pt. 3"}
+      {type:"img",src:"sany/sany-bowo-reels-bts.webp",cap:"Behind the Scene Reels cover: Setting the Stage (Mas Bowo)"},
+      {type:"img",src:"sany/sany-rizky-reels-bts.webp",cap:"Behind the Scene Reels cover: Story Behind the Event (Rizky)"},
+      {type:"img",src:"sany/sany-miss-reels-pt1.webp",cap:"Grand Launch Tour Reels cover Pt. 1 (Miss Sherly final v4)"},
+      {type:"img",src:"sany/sany-miss-reels-pt2.webp",cap:"Grand Launch Tour Reels cover Pt. 2 (Miss Sherly final v4)"},
+      {type:"img",src:"sany/sany-miss-reels-pt3.webp",cap:"Grand Launch Tour Reels cover Pt. 3 (Miss Sherly final v4)"}
     ],
     n:0,c:[]
   },
@@ -549,7 +539,7 @@ const P=[
     media:[
       {type:"img",src:"work_v5/osram-endcap.webp",cap:"OSRAM & Panasonic shared 3D retail endcap (Nov 2026)"},
       {type:"img",src:"work_v5/liugong-milestone.webp",cap:"LiuGong Finance 1st anniversary milestone wall (Jul-Nov 2026)"},
-      {type:"img",src:"work_v5/wuling-mockup.webp",cap:"Wuling custom batik pattern & gift set mockup (Feb 2025)"},
+      {type:"img",src:"upscaled/wuling-mockup.webp",cap:"Wuling custom batik pattern & gift set mockup (Feb 2025)"},
       {type:"img",src:"work_v5/satu-mandailing.webp",cap:"Satu Rainforest Coffee: Golden Mandailing pack (Jan 2025)"},
       {type:"img",src:"work_v4/w4-g12-ladha-sambel.webp",cap:"Ladha Catering: Sambal calorie comparison IG post (Dec 2023 - Feb 2024)"}
     ],
@@ -596,15 +586,15 @@ const P=[
       {type:"img",src:"aksesmu/ak-jan-katalog.webp",cap:"Januari 2024 App Product Catalog (Jan 2024)"},
       {type:"img",src:"aksesmu/ak-katalog-berkah.webp",cap:"Produk Berkah 04 Catalog Layout (Feb 2024)"},
       {type:"img",src:"aksesmu/ak-unilever-race.webp",cap:"Unilever Shopping Race IG Feed (Feb 2024)"},
-      {type:"img",src:"work_v4/w4-g11-aksesmu-unilever.webp",cap:"Unilever Makin Untung Belanja voucher banner"},
-      {type:"img",src:"work_v4/w4-g11-aksesmu-ultrajaya.webp",cap:"Ultrajaya Star tiered voucher banner"},
+      {type:"img",src:"upscaled/unilever.webp",cap:"Unilever Makin Untung Belanja voucher banner"},
+      {type:"img",src:"upscaled/ultrajaya.webp",cap:"Ultrajaya Star tiered voucher banner"},
       {type:"img",src:"work_v4/w4-g11-aksesmu-minyak.webp",cap:"Semarak Festival Minyak Goreng app banner"},
       {type:"img",src:"aksesmu/ak-bucin-tango.webp",cap:"Voucher Bucin Tango IG Feed (Feb 2024)"},
       {type:"img",src:"aksesmu/ak-cocacola.webp",cap:"Voucher Bucin Coca-Cola Partners IG Feed (Feb 2024)"},
       {type:"img",src:"aksesmu/ak-ulioba.webp",cap:"Voucher Bucin Unilever IG Feed (Feb 2024)"},
       {type:"img",src:"work_v4/w4-g11-aksesmu-mayasi.webp",cap:"Mayasi Kacang Rp 250/renceng promo banner"},
       {type:"img",src:"work_v4/w4-g11-aksesmu-mayasi2.webp",cap:"Mayasi Beli 1 Renceng/Karton Dec 2023 promo"},
-      {type:"img",src:"work_v4/w4-g11-aksesmu-pocky.webp",cap:"Pocky Harga Spesial Rp 3.100 banner"},
+      {type:"img",src:"upscaled/pocky.webp",cap:"Pocky Harga Spesial Rp 3.100 banner"},
       {type:"img",src:"aksesmu/ak-mamalemon.webp",cap:"Jempol Mama Lemon Beli 5 Gratis 1 banner"},
       {type:"img",src:"aksesmu/ak-masako.webp",cap:"Bucin Masako promo banner (Feb 2024)"}
     ],
