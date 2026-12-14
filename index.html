@@ -13,8 +13,6 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:auto}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{margin:0;background:#080d0e;color:#dfe6df;font-family:Inter,system-ui,sans-serif;font-weight:400;font-size:13.5px;-webkit-font-smoothing:antialiased}
 body.modal-open{overflow:hidden}
 
@@ -324,23 +322,7 @@ footer{position:relative;margin-top:14px}
   </div>
 </div>
 
-<script src="assets/lenis.min.js"></script>
 <script>
-const smooth=(()=>{
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches||typeof Lenis!=='function')return null;
-  const lenis=new Lenis({
-    autoRaf:true,
-    lerp:0.1,
-    smoothWheel:true,
-    prevent:node=>!!(node&&node.closest&&node.closest('.modal,.strip,.mthumbs'))
-  });
-  return {
-    stop(){lenis.stop();},
-    start(){lenis.start();},
-    top(){lenis.scrollTo(0,{immediate:true});}
-  };
-})();
-
 let seed=7;
 const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
@@ -705,14 +687,12 @@ function openModal(pIdx, sIdx=0){
   renderModal();
   document.getElementById('modal').classList.add('on');
   document.body.classList.add('modal-open');
-  if(smooth)smooth.stop();
 }
 function closeModal(){
   curModal=-1;
   document.getElementById('modal').classList.remove('on');
   document.body.classList.remove('modal-open');
   document.getElementById('mview').innerHTML='';
-  if(smooth)smooth.start();
 }
 function stepSlide(delta){
   if(curModal<0)return;
@@ -869,7 +849,7 @@ function go(v){
   document.getElementById('nw').className=v==='work'?'on':'';
   document.getElementById('nai').className=v==='ai'?'on':'';
   document.getElementById('na').className=v==='about'?'on':'';
-  if(smooth)smooth.top();else scrollTo(0,0);
+  scrollTo(0,0);
   if(v==='work')setTimeout(syncAllNavs,80);
 }
 
