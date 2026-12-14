@@ -12,7 +12,7 @@
 @font-face{font-family:'NekoStar';src:url('assets/fonts/NekoStar-Variable.woff2') format('woff2');font-weight:400 800;font-display:swap}
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{margin:0;background:#080d0e;color:#dfe6df;font-family:Inter,system-ui,sans-serif;font-weight:400;font-size:13.5px;-webkit-font-smoothing:antialiased}
@@ -43,7 +43,7 @@ main,.view{padding-top:20px;padding-bottom:24px}
 .tabs span:hover{color:#dfe6df}
 .tabs span.on{color:#d4f27a;border-bottom-color:#d4f27a}
 
-.post{display:grid;grid-template-columns:86px minmax(0,1fr);gap:18px;margin-bottom:44px;padding-bottom:34px;border-bottom:1px solid #131d19}
+.post{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;margin-bottom:44px;padding-bottom:34px;border-bottom:1px solid #131d19}
 .post:last-child{border-bottom:0;margin-bottom:18px}
 .post>div{min-width:0}
 .pmeta{padding-top:2px;line-height:1.65}
@@ -293,7 +293,7 @@ footer{position:relative;margin-top:14px}
     <div class="trow"><span class="mono">Jul 2019 - Mar 2023</span><div><strong>Ayam Rempah Lyh · Designer (plus 2026 Full AI Campaign)</strong><p>Menus, banners, promos, and photography; returned in 2026 via Creative Haven for a Full AI Christmas hamper campaign.</p></div></div>
   </div>
   <p style="display:flex;gap:18px;flex-wrap:wrap">
-    <a class="mono" style="color:#d4f27a" href="assets/cv_v2.pdf" target="_blank" rel="noopener">Download CV ↗</a>
+    <a class="mono" style="color:#d4f27a" href="https://satriawidyaporto.github.io/assets/cv_v2.pdf" target="_blank" rel="noopener">Download CV ↗</a>
     <a class="mono" style="color:#9eb3a4" href="mailto:satria108976@gmail.com">satria108976@gmail.com ↗</a>
     <a class="mono" style="color:#9eb3a4" href="https://www.linkedin.com/in/satria-widya-kumara-william-176885219" target="_blank" rel="noopener">LinkedIn ↗</a>
   </p>
@@ -324,31 +324,20 @@ footer{position:relative;margin-top:14px}
   </div>
 </div>
 
+<script src="assets/lenis.min.js"></script>
 <script>
 const smooth=(()=>{
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return null;
-  let cur=scrollY, tgt=scrollY, rafId=0, stopped=false;
-  const maxY=()=>Math.max(0,document.documentElement.scrollHeight-innerHeight);
-  function tick(){
-    cur+=(tgt-cur)*0.12;
-    if(Math.abs(tgt-cur)<0.4){cur=tgt;scrollTo(0,cur);rafId=0;return;}
-    scrollTo(0,cur);
-    rafId=requestAnimationFrame(tick);
-  }
-  addEventListener('wheel',e=>{
-    if(stopped||e.ctrlKey||e.metaKey)return;
-    if(e.target.closest('.modal,.strip,.mthumbs'))return;
-    if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-    e.preventDefault();
-    if(!rafId)cur=tgt=scrollY;
-    tgt=Math.max(0,Math.min(maxY(),tgt+e.deltaY*0.95));
-    if(!rafId)rafId=requestAnimationFrame(tick);
-  },{passive:false});
-  addEventListener('scroll',()=>{if(!rafId)cur=tgt=scrollY;},{passive:true});
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||typeof Lenis!=='function')return null;
+  const lenis=new Lenis({
+    autoRaf:true,
+    lerp:0.1,
+    smoothWheel:true,
+    prevent:node=>!!(node&&node.closest&&node.closest('.modal,.strip,.mthumbs'))
+  });
   return {
-    stop(){stopped=true;if(rafId){cancelAnimationFrame(rafId);rafId=0;}},
-    start(){stopped=false;cur=tgt=scrollY;},
-    top(){if(rafId){cancelAnimationFrame(rafId);rafId=0;}cur=tgt=0;scrollTo(0,0);}
+    stop(){lenis.stop();},
+    start(){lenis.start();},
+    top(){lenis.scrollTo(0,{immediate:true});}
   };
 })();
 
@@ -372,10 +361,54 @@ const url=s=>s.startsWith("local:")?s.slice(6):R+s;
 
 const P=[
   {
-    k:"Client",d:"2026",vid:false,aiMode:"Full AI",aiPct:85,
+    k:"Personal",d:"Dec 13, 2026",vid:false,aiMode:"AI Pipeline",aiPct:70,
+    title:"PulpBleed & FaeSwirl Fonts + 4 Canva Element Packs",
+    short:"Latest font and design-kit drop: 2 multi-weight custom fonts (83 glyphs each) plus 4 transparent Canva element packs with SVG and PNG sources.",
+    lead:"Fresh type & asset release built with fontin (Dec 13, 2026): two full 83-glyph display fonts (PulpBleed in 3 weights + FaeSwirl in 3 weights) paired with 4 curated Canva element packs ready for Canva, Affinity, and web.",
+    kpis:[["2","Custom fonts"],["4","Element packs"],["83","Glyphs per font"]],
+    why:"AI vector expansion sped up drawing 83 glyphs per weight and 4 coordinated sticker/craft packs while keeping manual HarfBuzz kerning, clean winding, and optical specimen QC intact.",
+    flow:[
+      ["me","Taste & Brief Spec","Locked inkbleed xerox-zine and coquette spiral aesthetics plus 83-glyph character coverage."],
+      ["ai","Font & Asset Generation","Expanded PulpBleed (Regular/Bold/BleedBlack), FaeSwirl (Light/Regular/Bold), and 4 element packs."],
+      ["me","HarfBuzz & Kerning QC","Audited 26x26 kerning pairs, Q tails, punctuation legibility at 32px, and zero outline holes."],
+      ["me","Multi-Format Release","Packaged TTF, OTF, WOFF2, editable SVGs, transparent PNGs, and 6 showcase sheets."]
+    ],
+    media:[
+      {type:"img",src:"assets/fontin/fontin-pulpbleed.webp",cap:"PulpBleed Display Font (Regular, Bold, BleedBlack · TTF/OTF/WOFF2)"},
+      {type:"img",src:"assets/fontin/fontin-faeswirl.webp",cap:"FaeSwirl Monoline Spiral Font (Light, Regular, Bold · 4-pt sparkles)"},
+      {type:"img",src:"assets/fontin/fontin-coquette-kit.webp",cap:"Coquette Scrapbook Kit (16 transparent PNGs: patches, washi & gems)"},
+      {type:"img",src:"assets/fontin/fontin-journal-buttons.webp",cap:"Journal Button Craft Elements (12 puffy gingham & vintage buttons)"},
+      {type:"img",src:"assets/fontin/fontin-crayon-animals.webp",cap:"Crayon Storybook Animals (12 hand-drawn oil-pastel transparent PNGs)"},
+      {type:"img",src:"assets/fontin/fontin-crayon-stickers.webp",cap:"Crayon Die-Cut Stickers (20 color-editable SVGs + transparent PNGs)"}
+    ],
+    n:0,c:[]
+  },
+  {
+    k:"Personal",d:"Dec 12, 2026",vid:false,aiMode:"AI Pipeline",aiPct:70,
+    title:"Cerita Titipan: Horror YouTube channel (New thumbnail system)",
+    short:"Updated to our unified EP 1-8 thumbnail style: real host cutout center-stage, twin dark 35mm AI horror panels, red hook callouts, and Kust display type.",
+    lead:"Solo-run horror YouTube pipeline refreshed on December 12, 2026 with a standardized thumbnail architecture across EP 1 through EP 8 for stronger feed click-through.",
+    kpis:[["15-20m","Per episode"],["EP 1-8","Unified style"],["70%","AI scene pipeline"]],
+    why:"A solo creator could not illustrate gritty 35mm horror scenes for every episode manually; AI handles script drafts and dual background panels while I direct the host cutout, hook copy, and final layout.",
+    flow:[
+      ["me","Story & Hook Selection","Picked viewer stories and wrote punchy 2-word red titles + side callouts."],
+      ["ai","Script & 35mm Horror Panels","Drafted 15-20 min narration and generated twin desaturated sepia-charcoal horror scenes."],
+      ["me","Real Host Cutout","Extracted natural full-color host Cica cutout from episode footage for contrast."],
+      ["me","Kust Typography & Final Cut","Locked diagonal cream strip, Kust title, CT badge, and final video edit."]
+    ],
+    media:[
+      {type:"img",src:"assets/ceti/ceti-ep08-new.webp",cap:"EP 8 Thumbnail (Released Dec 12, 2026): Korban Perang"},
+      {type:"img",src:"assets/ceti/ceti-ep07-new.webp",cap:"EP 7 Thumbnail (Dec 7, 2026): Bayi Kutukan"},
+      {type:"img",src:"assets/ceti/ceti-ep06-new.webp",cap:"EP 6 Thumbnail (Benchmark Style): Pasung Mati"},
+      {type:"img",src:"assets/ceti/ceti-ep01-new.webp",cap:"EP 1 Thumbnail (Refreshed Dec 2026): Sosok Belanda"}
+    ],
+    n:0,c:[]
+  },
+  {
+    k:"Client",d:"Dec 2026",vid:false,aiMode:"Full AI",aiPct:85,
     title:"Ayam Rempah Lyh: Full AI Christmas food campaign",
     short:"Turned a casual home phone snapshot into a commercial Christmas campaign (seamless 2-slide feed + 9:16 story) with a Full AI pipeline.",
-    lead:"Full AI commercial visual production built via Creative Haven: zero studio photography, starting from a single raw phone photo of the besek hamper.",
+    lead:"Full AI commercial visual production built via Creative Haven (Dec 2026): zero studio photography, starting from a single raw phone photo of the besek hamper.",
     kpis:[["0","Studio shoots"],["4","Final formats"],["85%","AI execution"]],
     why:"Replaced a costly food studio shoot, prop styling, and lighting setup in hours while keeping the client's real product texture and packaging intact.",
     flow:[
@@ -386,18 +419,55 @@ const P=[
       ["me","Typography & Final QC","Set Christmas display type, GrabFood/GoFood badges, and checked product accuracy."]
     ],
     media:[
-      {type:"img",src:"yamlyh/yamlyh-slide3-beforeafter.webp",cap:"Before vs After: raw home photo -> Full AI commercial poster"},
-      {type:"img",src:"yamlyh/yamlyh-feed-s1.webp",cap:"Slide 1 (4:5 Feed): Merry Christmas hero visual"},
-      {type:"img",src:"yamlyh/yamlyh-feed-s2.webp",cap:"Slide 2 (4:5 Feed): Seamless 'Inside the Hampers' breakdown"},
-      {type:"img",src:"yamlyh/yamlyh-story.webp",cap:"9:16 IG Story adaptation"}
+      {type:"img",src:"assets/yamlyh/yamlyh-slide3-beforeafter.webp",cap:"Before vs After: raw home photo -> Full AI commercial poster"},
+      {type:"img",src:"assets/yamlyh/yamlyh-feed-s1.webp",cap:"Slide 1 (4:5 Feed): Merry Christmas hero visual"},
+      {type:"img",src:"assets/yamlyh/yamlyh-feed-s2.webp",cap:"Slide 2 (4:5 Feed): Seamless 'Inside the Hampers' breakdown"},
+      {type:"img",src:"assets/yamlyh/yamlyh-story.webp",cap:"9:16 IG Story adaptation"}
     ],
     n:0,c:[]
   },
   {
-    k:"Personal",d:"2026",vid:true,aiMode:"AI Pipeline",aiPct:80,
+    k:"Personal",d:"Nov 27, 2026",vid:false,aiMode:"AI Pipeline",aiPct:50,
+    title:"Creative Haven: Published @creativehaven.id launch posts",
+    short:"Live Instagram identity posts for Creative Haven: warm zine-sticker intro, cobalt 'Sini Dibantuin' visual, and the pinned 2-slide JXB II package carousel.",
+    lead:"Only the posts actually published live on @creativehaven.id (Nov 27, 2026), built by pairing rapid AI exploration with hands-on riso-zine art direction.",
+    kpis:[["3","Live IG posts"],["4","Published slides"],["2","Pinned JXB slides"]],
+    why:"AI sped up copy angles and layout drafts early so we could reject safe corporate cliches fast and ship a distinctly awkward, warm zine-sticker personality.",
+    flow:[
+      ["me","Tone & Positioning","Defined warm handwritten riso-zine direction and anti-template rules."],
+      ["ai","Copy & Layout Drafts","Rapidly explored headline hooks, sticker layouts, and package structures."],
+      ["me","Kill Cliches & Polish","Cut generic outputs, refined cobalt + paper contrast, and locked custom type."],
+      ["me","Live IG Publish","Shipped the 3 launch feed posts (Intro, Sini Dibantuin, and JXB II Carousel) to @creativehaven.id."]
+    ],
+    media:[
+      {type:"img",src:"assets/creativehaven/ch-ig-kenalin.webp",cap:"Live IG Post (Nov 27, 2026): Kenalin, Kita Creative Haven"},
+      {type:"img",src:"assets/creativehaven/ch-ig-sini-dibantuin.webp",cap:"Live IG Post (Nov 27, 2026): Sini Dibantuin (Cobalt)"},
+      {type:"img",src:"assets/creativehaven/ch-ig-jxb-s1.webp",cap:"Live IG Pinned Carousel Slide 1 (Nov 27, 2026): Paket Konten JXB II"},
+      {type:"img",src:"assets/creativehaven/ch-ig-jxb-s2.webp",cap:"Live IG Pinned Carousel Slide 2 (Nov 27, 2026): Pricing & Scope JXB II"}
+    ],
+    n:0,c:[]
+  },
+  {
+    k:"Personal",d:"Nov 27, 2026",vid:false,aiMode:"AI Pipeline",aiPct:65,fonts:true,
+    title:"KomikPop, CurlZine & NekoStar: 3 distinct custom variable fonts",
+    short:"Three separate display typefaces (400-800 variable weight) balanced to equal optical stroke weight here so you can compare their distinct letterforms directly.",
+    lead:"Built on Nov 27, 2026: each card below is a completely different typeface, optically weight-matched (KomikPop 500, CurlZine 700, NekoStar 800) so stroke thickness reads evenly.",
+    kpis:[["3","Distinct fonts"],["400-800","Variable axis"],["WOFF2","Live preview"]],
+    why:"Drawing 3 complete A-Z/0-9 families across weights by hand takes weeks; AI vector expansion generated the full glyph sets from my pilot letters while I owned spacing and optical balance.",
+    flow:[
+      ["me","Pilot DNA per Font","Designed 3 distinct personalities: bubbly comic, whimsical curly, and cute handwritten."],
+      ["ai","Vector Glyph Expansion","Expanded full A-Z, a-z, 0-9, and punctuation into editable vectors."],
+      ["ai","Variable Font Build","Compiled static OTF/TTF and variable WOFF2 font binaries."],
+      ["me","Optical Weight & Kerning QC","Matched visual stroke weight and corrected spacing across specimens."]
+    ],
+    media:[],
+    n:0,c:[]
+  },
+  {
+    k:"Personal",d:"Nov 27, 2026",vid:true,aiMode:"AI Pipeline",aiPct:80,
     title:"Honeybee Anatomy: 54s 3D vertical explainer",
     short:"Shipped a 54-second 9:16 3D explainer solo using an AI pipeline from script and voice tests to procedural Three.js/Blender scenes.",
-    lead:"R&D proof that one designer directing an AI pipeline can ship a complete 3D vertical short without hand-keyframing every shot for weeks.",
+    lead:"R&D proof (Nov 27, 2026) that one designer directing an AI pipeline can ship a complete 3D vertical short without hand-keyframing every shot for weeks.",
     kpis:[["54s","Final 3D video"],["12","Storyboard shots"],["1","Solo designer"]],
     why:"Manual 3D animation would take weeks solo; AI automated scripting, 4 VO tests, storyboard framing, and procedural 3D code so I could focus on pacing and QC.",
     flow:[
@@ -415,39 +485,10 @@ const P=[
     n:0,c:[]
   },
   {
-    k:"Client",d:"2026",vid:false,aiMode:"AI-Assisted",aiPct:30,
-    title:"SANY Finance: Inauguration & Commercial Launch (Oct 2026)",
-    short:"Designed the entire 2026 Jakarta launch visual system across stage backdrops, opening banners, VIP invitations, print collateral, and Reels covers.",
-    lead:"Full-scale corporate event rollout for PT SANY Indonesia Finance (26 Oct 2026, Park Hyatt Jakarta), covering stage, venue signage, VIP print, and social video covers.",
-    kpis:[["12","Deliverables"],["Oct 2026","Park Hyatt JKT"],["30%","AI scene prep"]],
-    why:"AI helped explore dramatic red-gold industrial lightscapes and extend high-res stage backdrops cleanly across huge venue aspect ratios without losing print sharpness.",
-    flow:[
-      ["me","Master KV & Brand Lock","Set red-gold industrial visual identity, bilingual EN/CN hierarchy, and official SANY emblem."],
-      ["ai","Backdrop & Lighting Prep","Extended wide venue backgrounds and atmospheric glow for 4K stage and tall banners."],
-      ["me","Venue & Print Collateral","Built Press Conference backdrop, opening/inside banners, VIP invite, table card, cue card, and QR poster."],
-      ["me","Social Reels System","Designed Square launch cover plus Pt. 1-3 vertical recap covers with consistent typography."]
-    ],
-    media:[
-      {type:"img",src:"work_v5/sany-kv.webp",cap:"Main KV: Official Inauguration & Commercial Market Launch (Oct 2026)"},
-      {type:"img",src:"sany/sany-backdrop-press.webp",cap:"Press Conference wide stage backdrop"},
-      {type:"img",src:"sany/sany-banner-app-inside.webp",cap:"Trust in Action, Growth in Motion venue banner"},
-      {type:"img",src:"sany/sany-banner-app-opening.webp",cap:"Vertical entrance & opening banner"},
-      {type:"img",src:"sany/sany-invitation-en.webp",cap:"Official VIP Event Invitation (English)"},
-      {type:"img",src:"sany/sany-table-card.webp",cap:"Gala lunch A4 folded table card"},
-      {type:"img",src:"sany/sany-cue-card.webp",cap:"Stage MC & host cue card"},
-      {type:"img",src:"sany/sany-poster-piuphoto.webp",cap:"PiuPhoto live gallery QR A3 poster"},
-      {type:"img",src:"work_v5/sany-reels.webp",cap:"Square launch Reels cover"},
-      {type:"img",src:"sany/sany-cover-reels-pt1.webp",cap:"Event recap Reels cover Pt. 1"},
-      {type:"img",src:"sany/sany-cover-reels-pt2.webp",cap:"Event recap Reels cover Pt. 2"},
-      {type:"img",src:"sany/sany-cover-reels-pt3.webp",cap:"Event recap Reels cover Pt. 3"}
-    ],
-    n:0,c:[]
-  },
-  {
-    k:"Client",d:"2026",vid:false,aiMode:"AI-Assisted",aiPct:25,
+    k:"Client",d:"Mar - Nov 2026",vid:false,aiMode:"AI-Assisted",aiPct:25,
     title:"Wuling 2026: Multi-format campaign rollout",
     short:"Locked one master KV and rolled out Ramadan 2026, April Power Deals, and 10 GJAW exhibition booth boards across print and social.",
-    lead:"High-volume agency rollout where AI handled seamless background extensions across extreme aspect ratios while car renders, logos, and legal copy stayed locked by hand.",
+    lead:"High-volume 2026 agency rollout (Mar to Nov 2026) where AI handled seamless background extensions across extreme aspect ratios while car renders, logos, and legal copy stayed locked by hand.",
     kpis:[["10","GJAW booth boards"],["3","Major promos"],["25%","AI prep"]],
     why:"Outpainting backgrounds for wide banners and tall flyers saved hours of manual cloning while keeping 100% brand compliance on official vehicles.",
     flow:[
@@ -457,76 +498,47 @@ const P=[
       ["me","Print & Digital Handoff","Delivered press-ready files across print, social, and 10 booth KT boards."]
     ],
     media:[
-      {type:"img",src:"work_v4/w4-c4-ram-landscape.webp",cap:"Ramadan 2026 master landscape key visual"},
-      {type:"img",src:"work_v4/w4-c4-ram-s1.webp",cap:"Bengkel Siaga Mudik 2026 IG carousel cover"},
-      {type:"img",src:"work_v4/w4-c4-apr-flyer.webp",cap:"April Power Deals A4 print flyer"},
-      {type:"img",src:"work_v4/w4-c4-gjaw-00.webp",cap:"10-board GJAW 2026 exhibition booth lineup"}
+      {type:"img",src:"work_v4/w4-c4-gjaw-00.webp",cap:"10-board GJAW 2026 exhibition booth lineup (Nov 2026)"},
+      {type:"img",src:"work_v4/w4-c4-apr-flyer.webp",cap:"April Power Deals A4 print flyer (Apr 2026)"},
+      {type:"img",src:"work_v4/w4-c4-ram-landscape.webp",cap:"Ramadan 2026 master landscape key visual (Mar 2026)"},
+      {type:"img",src:"work_v4/w4-c4-ram-s1.webp",cap:"Bengkel Siaga Mudik 2026 IG carousel cover (Mar 2026)"}
     ],
     n:0,c:[]
   },
   {
-    k:"Personal",d:"2026",vid:false,aiMode:"AI Pipeline",aiPct:70,
-    title:"Cerita Titipan: Horror YouTube channel (New thumbnail system)",
-    short:"Updated to our unified EP 1-8 thumbnail style: real host cutout center-stage, twin dark 35mm AI horror panels, red hook callouts, and Kust display type.",
-    lead:"Solo-run horror YouTube pipeline refreshed in December 2026 with a standardized thumbnail architecture across EP 1 through EP 8 for stronger feed click-through.",
-    kpis:[["15-20m","Per episode"],["EP 1-8","Unified style"],["70%","AI scene pipeline"]],
-    why:"A solo creator could not illustrate gritty 35mm horror scenes for every episode manually; AI handles script drafts and dual background panels while I direct the host cutout, hook copy, and final layout.",
+    k:"Client",d:"Oct 26, 2026",vid:false,aiMode:"AI-Assisted",aiPct:30,
+    title:"SANY Finance: Inauguration & Commercial Launch",
+    short:"Designed the entire 2026 Jakarta launch visual system across stage backdrops, opening banners, VIP invitations, print collateral, and Reels covers.",
+    lead:"Full-scale corporate event rollout for PT SANY Indonesia Finance (Oct 26, 2026, Park Hyatt Jakarta), covering stage, venue signage, VIP print, and social video covers.",
+    kpis:[["12","Deliverables"],["Oct 26, 2026","Park Hyatt JKT"],["30%","AI scene prep"]],
+    why:"AI helped explore dramatic red-gold industrial lightscapes and extend high-res stage backdrops cleanly across huge venue aspect ratios without losing print sharpness.",
     flow:[
-      ["me","Story & Hook Selection","Picked viewer stories and wrote punchy 2-word red titles + side callouts."],
-      ["ai","Script & 35mm Horror Panels","Drafted 15-20 min narration and generated twin desaturated sepia-charcoal horror scenes."],
-      ["me","Real Host Cutout","Extracted natural full-color host Cica cutout from episode footage for contrast."],
-      ["me","Kust Typography & Final Cut","Locked diagonal cream strip, Kust title, CT badge, and final video edit."]
+      ["me","Master KV & Brand Lock","Set red-gold industrial visual identity, bilingual EN/CN hierarchy, and official SANY emblem."],
+      ["ai","Backdrop & Lighting Prep","Extended wide venue backgrounds and atmospheric glow for 4K stage and tall banners."],
+      ["me","Venue & Print Collateral","Built Press Conference backdrop, opening/inside banners, VIP invite, table card, cue card, and QR poster."],
+      ["me","Social Reels System","Designed Square launch cover plus Pt. 1-3 vertical recap covers with consistent typography."]
     ],
     media:[
-      {type:"img",src:"ceti/ceti-ep08-new.webp",cap:"EP 8 Thumbnail (New Style, Dec 2026): Korban Perang"},
-      {type:"img",src:"ceti/ceti-ep07-new.webp",cap:"EP 7 Thumbnail (New Style, Dec 2026): Bayi Kutukan"},
-      {type:"img",src:"ceti/ceti-ep06-new.webp",cap:"EP 6 Thumbnail (Benchmark Style): Pasung Mati"},
-      {type:"img",src:"ceti/ceti-ep01-new.webp",cap:"EP 1 Thumbnail (Refreshed Style): Sosok Belanda"}
+      {type:"img",src:"work_v5/sany-kv.webp",cap:"Main KV: Official Inauguration & Commercial Market Launch (Oct 26, 2026)"},
+      {type:"img",src:"assets/sany/sany-backdrop-press.webp",cap:"Press Conference wide stage backdrop"},
+      {type:"img",src:"assets/sany/sany-banner-app-inside.webp",cap:"Trust in Action, Growth in Motion venue banner"},
+      {type:"img",src:"assets/sany/sany-banner-app-opening.webp",cap:"Vertical entrance & opening banner"},
+      {type:"img",src:"assets/sany/sany-invitation-en.webp",cap:"Official VIP Event Invitation (English)"},
+      {type:"img",src:"assets/sany/sany-table-card.webp",cap:"Gala lunch A4 folded table card"},
+      {type:"img",src:"assets/sany/sany-cue-card.webp",cap:"Stage MC & host cue card"},
+      {type:"img",src:"assets/sany/sany-poster-piuphoto.webp",cap:"PiuPhoto live gallery QR A3 poster"},
+      {type:"img",src:"work_v5/sany-reels.webp",cap:"Square launch Reels cover"},
+      {type:"img",src:"assets/sany/sany-cover-reels-pt1.webp",cap:"Event recap Reels cover Pt. 1"},
+      {type:"img",src:"assets/sany/sany-cover-reels-pt2.webp",cap:"Event recap Reels cover Pt. 2"},
+      {type:"img",src:"assets/sany/sany-cover-reels-pt3.webp",cap:"Event recap Reels cover Pt. 3"}
     ],
     n:0,c:[]
   },
   {
-    k:"Personal",d:"2026",vid:false,aiMode:"AI Pipeline",aiPct:50,
-    title:"Creative Haven: Published @creativehaven.id launch posts",
-    short:"Live Instagram identity posts for Creative Haven: warm zine-sticker intro, cobalt 'Sini Dibantuin' visual, and the pinned 2-slide JXB II package carousel.",
-    lead:"Only the posts actually published live on @creativehaven.id (Nov 2026), built by pairing rapid AI exploration with hands-on riso-zine art direction.",
-    kpis:[["3","Live IG posts"],["4","Published slides"],["2","Pinned JXB slides"]],
-    why:"AI sped up copy angles and layout drafts early so we could reject safe corporate cliches fast and ship a distinctly awkward, warm zine-sticker personality.",
-    flow:[
-      ["me","Tone & Positioning","Defined warm handwritten riso-zine direction and anti-template rules."],
-      ["ai","Copy & Layout Drafts","Rapidly explored headline hooks, sticker layouts, and package structures."],
-      ["me","Kill Cliches & Polish","Cut generic outputs, refined cobalt + paper contrast, and locked custom type."],
-      ["me","Live IG Publish","Shipped the 3 launch feed posts (Intro, Sini Dibantuin, and JXB II Carousel) to @creativehaven.id."]
-    ],
-    media:[
-      {type:"img",src:"creativehaven/ch-ig-kenalin.webp",cap:"Live IG Post: Kenalin, Kita Creative Haven"},
-      {type:"img",src:"creativehaven/ch-ig-sini-dibantuin.webp",cap:"Live IG Post: Sini Dibantuin (Cobalt)"},
-      {type:"img",src:"creativehaven/ch-ig-jxb-s1.webp",cap:"Live IG Pinned Carousel Slide 1: Paket Konten JXB II"},
-      {type:"img",src:"creativehaven/ch-ig-jxb-s2.webp",cap:"Live IG Pinned Carousel Slide 2: Pricing & Scope JXB II"}
-    ],
-    n:0,c:[]
-  },
-  {
-    k:"Personal",d:"2026",vid:false,aiMode:"AI Pipeline",aiPct:65,fonts:true,
-    title:"KomikPop, CurlZine & NekoStar: 3 distinct custom variable fonts",
-    short:"Three separate display typefaces (400-800 variable weight) balanced to equal optical stroke weight here so you can compare their distinct letterforms directly.",
-    lead:"Each card below is a completely different typeface, optically weight-matched (KomikPop 500, CurlZine 700, NekoStar 800) so their stroke thickness reads evenly while showing off each font's own DNA.",
-    kpis:[["3","Distinct fonts"],["400-800","Variable axis"],["WOFF2","Live preview"]],
-    why:"Drawing 3 complete A-Z/0-9 families across weights by hand takes weeks; AI vector expansion generated the full glyph sets from my pilot letters while I owned spacing and optical balance.",
-    flow:[
-      ["me","Pilot DNA per Font","Designed 3 distinct personalities: bubbly comic, whimsical curly, and cute handwritten."],
-      ["ai","Vector Glyph Expansion","Expanded full A-Z, a-z, 0-9, and punctuation into editable vectors."],
-      ["ai","Variable Font Build","Compiled static OTF/TTF and variable WOFF2 font binaries."],
-      ["me","Optical Weight & Kerning QC","Matched visual stroke weight and corrected spacing across specimens."]
-    ],
-    media:[],
-    n:0,c:[]
-  },
-  {
-    k:"Client",d:"2025-26",vid:false,aiMode:"AI-Assisted",aiPct:25,
+    k:"Client",d:"Dec 2023 - Nov 2026",vid:false,aiMode:"AI-Assisted",aiPct:25,
     title:"Selected client work: Retail display, packaging & brand assets",
     short:"OSRAM & Panasonic 3D retail endcap, LiuGong milestone wall, Wuling custom batik gift set, Satu Rainforest Coffee packs, and Ladha Catering IG.",
-    lead:"Standalone commercial deliverables across retail display, industrial walls, automotive gifts, and F&B, finished manually in Affinity and Photoshop.",
+    lead:"Standalone commercial deliverables spanning Dec 2023 to Nov 2026 across retail display, industrial walls, automotive gifts, and F&B, finished manually in Affinity and Photoshop.",
     kpis:[["5","Client brands"],["3D+Print","Cross-medium"],["25%","AI prep"]],
     why:"AI accelerates early moodboarding and mockup prep while physical dimensions, packaging die-lines, and print files stay 100% accurate.",
     flow:[
@@ -535,19 +547,19 @@ const P=[
       ["me","Production Finish","Finalized 3D renders, packaging die-lines, and IG visuals in Affinity/Photoshop."]
     ],
     media:[
-      {type:"img",src:"work_v5/osram-endcap.webp",cap:"OSRAM & Panasonic shared 3D retail endcap"},
-      {type:"img",src:"work_v5/liugong-milestone.webp",cap:"LiuGong Finance 1st anniversary milestone wall"},
-      {type:"img",src:"work_v5/wuling-mockup.webp",cap:"Wuling custom batik pattern & gift set mockup"},
-      {type:"img",src:"work_v5/satu-mandailing.webp",cap:"Satu Rainforest Coffee: Golden Mandailing pack"},
-      {type:"img",src:"work_v4/w4-g12-ladha-sambel.webp",cap:"Ladha Catering: Sambal calorie comparison IG post"}
+      {type:"img",src:"work_v5/osram-endcap.webp",cap:"OSRAM & Panasonic shared 3D retail endcap (Nov 2026)"},
+      {type:"img",src:"work_v5/liugong-milestone.webp",cap:"LiuGong Finance 1st anniversary milestone wall (Jul-Nov 2026)"},
+      {type:"img",src:"work_v5/wuling-mockup.webp",cap:"Wuling custom batik pattern & gift set mockup (Feb 2025)"},
+      {type:"img",src:"work_v5/satu-mandailing.webp",cap:"Satu Rainforest Coffee: Golden Mandailing pack (Jan 2025)"},
+      {type:"img",src:"work_v4/w4-g12-ladha-sambel.webp",cap:"Ladha Catering: Sambal calorie comparison IG post (Dec 2023 - Feb 2024)"}
     ],
     n:0,c:[]
   },
   {
-    k:"Client",d:"2025",vid:false,aiMode:"AI Pipeline",aiPct:55,
+    k:"Client",d:"Apr - Jul 2025",vid:false,aiMode:"AI Pipeline",aiPct:55,
     title:"JAECOO J7 SHS: Launch KV, web hero & social series",
     short:"AI-generated outdoor environments paired with manual car retouching and exact official paint color matching across launch, web, and social.",
-    lead:"Hybrid automotive production: generative AI built bespoke environments fast without location shoots, while every vehicle silhouette and paint finish was retouched by hand.",
+    lead:"Hybrid automotive production (Apr to Jul 2025): generative AI built bespoke environments fast without location shoots, while every vehicle silhouette and paint finish was retouched by hand.",
     kpis:[["4K","Web hero banners"],["6","Beauty shot slides"],["100%","Spec color match"]],
     why:"Explored high-impact scenic settings quickly via AI while guaranteeing clean vehicle geometry and exact manufacturer paint tones.",
     flow:[
@@ -557,18 +569,18 @@ const P=[
       ["me","Multi-Channel Rollout","Exported launch KV, 4K desktop/mobile heroes, and 6-slide social series."]
     ],
     media:[
-      {type:"img",src:"work_v3/case5-jaecoo-exhibition.webp",cap:"One Month One Tank 1300km+ Range launch KV"},
-      {type:"img",src:"work_v4/w4-c5-web-desktop.webp",cap:"J7 SHS & J7 AWD official desktop website hero"},
-      {type:"img",src:"work_v4/w4-c5-beauty-1.webp",cap:"Beauty shot 01: Front grille & LED stance"},
-      {type:"img",src:"work_v4/w4-c5-beauty-3.webp",cap:"Beauty shot 03: Side silhouette & roof rails"},
-      {type:"img",src:"work_v4/w4-c5-color-01.webp",cap:"Official studio body colorway render"}
+      {type:"img",src:"work_v3/case5-jaecoo-exhibition.webp",cap:"One Month One Tank 1300km+ Range launch KV (Apr 2025)"},
+      {type:"img",src:"work_v4/w4-c5-web-desktop.webp",cap:"J7 SHS & J7 AWD official desktop website hero (May 2025)"},
+      {type:"img",src:"work_v4/w4-c5-beauty-1.webp",cap:"Beauty shot 01: Front grille & LED stance (Jun 2025)"},
+      {type:"img",src:"work_v4/w4-c5-beauty-3.webp",cap:"Beauty shot 03: Side silhouette & roof rails (Jun 2025)"},
+      {type:"img",src:"work_v4/w4-c5-color-01.webp",cap:"Official studio body colorway render (Jun 2025)"}
     ],
     n:0,c:[]
   },
   {
-    k:"Client",d:"2023-24",vid:false,aiMode:"Manual Craft",aiPct:0,
-    title:"Aksesmu (Alfa Group): 16 promo banners, catalogs & logos (Jul 2023 - Mar 2024)",
-    short:"High-tempo retail FMCG output from my 2023-2024 internship at PT Sumber Trijaya Lestari: 13 monthly promo logos, app banners, catalogs, and IG feeds.",
+    k:"Client",d:"Jul 2023 - Mar 2024",vid:false,aiMode:"Manual Craft",aiPct:0,
+    title:"Aksesmu (Alfa Group): 16 promo banners, catalogs & logos",
+    short:"High-tempo retail FMCG output from my Jul 2023 to Mar 2024 internship at PT Sumber Trijaya Lestari: 13 monthly promo logos, app banners, catalogs, and IG feeds.",
     lead:"Pre-AI in-house retail production (July 2023 to March 2024): every banner, product catalog, and custom promo wordmark was designed manually in Photoshop and Illustrator for B2B warung merchants.",
     kpis:[["16","Showcased pieces"],["13","Monthly logos"],["100%","Manual design"]],
     why:"This era was 100% manual craft before adopting AI pipelines, showing the speed, retail hierarchy, and typography fundamentals behind everything I build today.",
@@ -579,22 +591,22 @@ const P=[
       ["me","Regional Versioning","Adapted pricing and SKUs across Jawa, Bali, Sumatera, Kalimantan, and Sulawesi."]
     ],
     media:[
-      {type:"img",src:"work_v4/w4-g11-aksesmu-logos.webp",cap:"13 Monthly Promo Wordmark Logos (Jan to Dec)"},
-      {type:"img",src:"aksesmu/ak-ultah.webp",cap:"Aksesmu 2nd Anniversary & Ramadhan Berkah banner (Feb 2024)"},
-      {type:"img",src:"aksesmu/ak-jan-katalog.webp",cap:"Januari 2024 App Product Catalog"},
-      {type:"img",src:"aksesmu/ak-katalog-berkah.webp",cap:"Produk Berkah 04 Catalog Layout"},
-      {type:"img",src:"aksesmu/ak-unilever-race.webp",cap:"Unilever Shopping Race IG Feed (Feb 2024)"},
+      {type:"img",src:"work_v4/w4-g11-aksesmu-logos.webp",cap:"13 Monthly Promo Wordmark Logos (Jul 2023 - Mar 2024)"},
+      {type:"img",src:"assets/aksesmu/ak-ultah.webp",cap:"Aksesmu 2nd Anniversary & Ramadhan Berkah banner (Feb 2024)"},
+      {type:"img",src:"assets/aksesmu/ak-jan-katalog.webp",cap:"Januari 2024 App Product Catalog (Jan 2024)"},
+      {type:"img",src:"assets/aksesmu/ak-katalog-berkah.webp",cap:"Produk Berkah 04 Catalog Layout (Feb 2024)"},
+      {type:"img",src:"assets/aksesmu/ak-unilever-race.webp",cap:"Unilever Shopping Race IG Feed (Feb 2024)"},
       {type:"img",src:"work_v4/w4-g11-aksesmu-unilever.webp",cap:"Unilever Makin Untung Belanja voucher banner"},
       {type:"img",src:"work_v4/w4-g11-aksesmu-ultrajaya.webp",cap:"Ultrajaya Star tiered voucher banner"},
       {type:"img",src:"work_v4/w4-g11-aksesmu-minyak.webp",cap:"Semarak Festival Minyak Goreng app banner"},
-      {type:"img",src:"aksesmu/ak-bucin-tango.webp",cap:"Voucher Bucin Tango IG Feed (Feb 2024)"},
-      {type:"img",src:"aksesmu/ak-cocacola.webp",cap:"Voucher Bucin Coca-Cola Partners IG Feed (Feb 2024)"},
-      {type:"img",src:"aksesmu/ak-ulioba.webp",cap:"Voucher Bucin Unilever IG Feed (Feb 2024)"},
+      {type:"img",src:"assets/aksesmu/ak-bucin-tango.webp",cap:"Voucher Bucin Tango IG Feed (Feb 2024)"},
+      {type:"img",src:"assets/aksesmu/ak-cocacola.webp",cap:"Voucher Bucin Coca-Cola Partners IG Feed (Feb 2024)"},
+      {type:"img",src:"assets/aksesmu/ak-ulioba.webp",cap:"Voucher Bucin Unilever IG Feed (Feb 2024)"},
       {type:"img",src:"work_v4/w4-g11-aksesmu-mayasi.webp",cap:"Mayasi Kacang Rp 250/renceng promo banner"},
-      {type:"img",src:"work_v4/w4-g11-aksesmu-mayasi2.webp",cap:"Mayasi Beli 1 Renceng/Karton December promo"},
+      {type:"img",src:"work_v4/w4-g11-aksesmu-mayasi2.webp",cap:"Mayasi Beli 1 Renceng/Karton Dec 2023 promo"},
       {type:"img",src:"work_v4/w4-g11-aksesmu-pocky.webp",cap:"Pocky Harga Spesial Rp 3.100 banner"},
-      {type:"img",src:"aksesmu/ak-mamalemon.webp",cap:"Jempol Mama Lemon Beli 5 Gratis 1 banner"},
-      {type:"img",src:"aksesmu/ak-masako.webp",cap:"Bucin Masako promo banner (Feb 2024)"}
+      {type:"img",src:"assets/aksesmu/ak-mamalemon.webp",cap:"Jempol Mama Lemon Beli 5 Gratis 1 banner"},
+      {type:"img",src:"assets/aksesmu/ak-masako.webp",cap:"Bucin Masako promo banner (Feb 2024)"}
     ],
     n:0,c:[]
   }
